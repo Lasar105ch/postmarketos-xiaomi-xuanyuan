@@ -1,0 +1,23 @@
+# Local Android platform tools and fetched partition data
+/platform-tools/
+/platform-tools*.zip
+/port/android-originals/
+
+# Generated kernel outputs and phone-derived diagnostics
+/port/Image-*
+/port/config-xuanyuan-current
+/port/config-xuanyuan-current.gz
+/port/config-gki-*-resolved
+/port/kernel-build.log
+
+# Compiled device-tree and boot artifacts
+*.dtb
+*.dtbo
+*.img
+*.img.gz
+
+# Local build trees and caches
+**/build/
+**/out/
+**/__pycache__/
+*.pyc

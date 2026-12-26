@@ -1,0 +1,25 @@
+# Reference: https://postmarketos.org/devicepkg
+maintainer="Xiaomi 15 Ultra port contributors"
+pkgname=device-xiaomi-xuanyuan
+pkgdesc="Xiaomi 15 Ultra device package"
+pkgver=0
+pkgrel=0
+url="https://postmarketos.org"
+license="MIT"
+arch="aarch64"
+options="!check !archcheck"
+depends="postmarketos-base"
+makedepends="devicepkg-dev"
+source="deviceinfo"
+
+build() {
+	devicepkg_build "$startdir" "$pkgname"
+}
+
+package() {
+	devicepkg_package "$startdir" "$pkgname"
+}
+
+sha512sums="
+17fd6b53d85d4d690aa836b29165d97decfad568891113eb5d69eaf63b4d54b8a5a6648cc20eb9afa7850928b1f54bd3a2a90153b6aff2da6ddf42f870d9176e  deviceinfo
+"

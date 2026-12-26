@@ -1,0 +1,6 @@
+FROM hakios-uefi:latest
+
+RUN apt-get update -qq \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+       bc bison flex dwarves libelf-dev libssl-dev perl python3 llvm-18 lld-18 \
+    && rm -rf /var/lib/apt/lists/*

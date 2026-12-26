@@ -1,0 +1,5 @@
+FROM xuanyuan-kernel-builder:local
+
+RUN apt-get update -qq \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends cpio \
+    && rm -rf /var/lib/apt/lists/*

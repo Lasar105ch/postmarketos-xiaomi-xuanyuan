@@ -1,0 +1,13 @@
+# Reference: https://postmarketos.org/deviceinfo
+# Values below are the initial verified device identity and boot method.
+deviceinfo_format_version="0"
+deviceinfo_name="Xiaomi 15 Ultra"
+deviceinfo_manufacturer="Xiaomi"
+deviceinfo_codename="xiaomi-xuanyuan"
+deviceinfo_year="2025"
+deviceinfo_arch="aarch64"
+
+deviceinfo_chassis="handset"
+deviceinfo_flash_method="fastboot"
+deviceinfo_flash_pagesize="4096"
+deviceinfo_rootfs_image_sector_size="4096"
