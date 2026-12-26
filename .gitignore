@@ -8,7 +8,10 @@
 /port/config-xuanyuan-current
 /port/config-xuanyuan-current.gz
 /port/config-gki-*-resolved
+/port/config-*-resolved
 /port/kernel-build.log
+/port/kernel-vendor-build.log
+/port/device-tree-build.log
 
 # Compiled device-tree and boot artifacts
 *.dtb

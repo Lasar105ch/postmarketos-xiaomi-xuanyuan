@@ -6,7 +6,7 @@ An experimental postmarketOS porting effort for the Xiaomi 15 Ultra (`xuanyuan`,
 
 **Early bring-up; Linux has not booted on the phone yet.** There is no installable image or daily-use support.
 
-An arm64 Linux 6.6.118 kernel image has been built from the AOSP common-kernel source using a configuration captured from the device. This confirms that the source can build, but the resulting image has not been validated on-device and does not yet provide a complete Xiaomi-specific kernel, device tree, or postmarketOS initramfs.
+An arm64 Linux 6.6.118 kernel image has been built from the AOSP common-kernel source using a configuration captured from the device. A device-specific build using Xiaomi's published 6.6.30 kernel sources is in progress. The first attempt reached the driver build and stopped because the public source references an omitted proprietary MCA driver directory; a local build wrapper now skips that optional component. No Xiaomi-specific kernel image has yet been produced or validated on-device, and a complete device tree and postmarketOS initramfs are still needed.
 
 ## Device
 
@@ -24,6 +24,8 @@ An arm64 Linux 6.6.118 kernel image has been built from the AOSP common-kernel s
 - `port/build-gki.sh` builds an arm64 kernel image from the checked-out Android common 6.6.118 source tree.
 - The MuSilicium-Xuanyuan project provides a device-tree blob and related UEFI bring-up work: [Lasar105ch/MuSilicium-Xuanyuan](https://github.com/Lasar105ch/MuSilicium-Xuanyuan).
 - Xiaomi's published kernel and device-tree sources are being evaluated for device-specific support. Their Android vendor device-tree data still needs to be adapted and validated for this boot path.
+- `port/build-xiaomi-kernel.sh` records the current local kernel build configuration and works around missing optional source components in the public Xiaomi kernel release. The wrapper restores temporary source-tree edits when it exits.
+- `port/build-xuanyuan-dt.sh` builds the Xiaomi device-tree sources against the kernel tree and copies the merged DTB outputs into the ignored local build area.
 
 Generated kernel images, local Android diagnostics, and platform-tools are intentionally excluded from this repository. Build outputs are not release artifacts.
 
