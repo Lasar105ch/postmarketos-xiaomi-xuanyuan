@@ -1,28 +1,43 @@
-# Xiaomi 15 Ultra postmarketOS bring-up
+# postmarketOS on the Xiaomi 15 Ultra
 
-Early, experimental Linux bring-up notes for the Xiaomi 15 Ultra (`xuanyuan`, model `25010PN30G`). The goal is to reach a small postmarketOS shell through a temporary boot while leaving Android partitions untouched.
+An experimental postmarketOS porting effort for the Xiaomi 15 Ultra (`xuanyuan`, Qualcomm SM8750). The aim is to bring up Linux userspace on the device and document the kernel, device-tree, and boot requirements so the work can be reproduced and improved by the community.
 
-## Current progress
+## Status
 
-- Confirmed the phone is unlocked and running Android 17 on slot `a`.
-- Captured the running kernel configuration from `/proc/config.gz`.
-- Built an arm64 Linux 6.6.118 kernel `Image` from the matching AOSP common-kernel tag using that configuration.
-- Found MuSilicium-Xuanyuan's 508 KiB device tree. Its memory ranges are placeholders normally filled by the bootloader, and Android does not allow the ADB shell to read the live patched tree.
-- Confirmed this phone's fastboot does not support `fetch`, so the existing boot partitions could not be read for analysis.
-- Returned the phone to Android after read-only fastboot inspection.
+**Early bring-up; Linux has not booted on the phone yet.** There is no installable image or daily-use support.
 
-## What is not ready
+An arm64 Linux 6.6.118 kernel image has been built from the AOSP common-kernel source using a configuration captured from the device. This confirms that the source can build, but the resulting image has not been validated on-device and does not yet provide a complete Xiaomi-specific kernel, device tree, or postmarketOS initramfs.
 
-The built kernel is only a generic kernel image. It has not been shown to support the Xiaomi-specific hardware, and there is no postmarketOS initramfs or bootable Android boot image yet. Linux has not been booted on the phone.
+## Device
 
-## Next steps
+| Item | Details |
+| --- | --- |
+| Device | Xiaomi 15 Ultra |
+| Codename | `xuanyuan` |
+| SoC | Qualcomm Snapdragon 8 Elite (`SM8750`) |
+| Architecture | AArch64 |
+| Intended first boot | Temporary boot through fastboot |
 
-1. Build and inspect Xiaomi's device kernel branch and device-tree sources.
-2. Prepare a minimal postmarketOS initramfs and package a temporary boot image with suitable device-tree data.
-3. Validate the boot image on the PC, then attempt it with `fastboot boot` only.
+## Current work
 
-## Safety and repository notes
+- Device identity and initial postmarketOS device-package scaffolding are under `port/device/testing/device-xiaomi-xuanyuan/`.
+- `port/build-gki.sh` builds an arm64 kernel image from the checked-out Android common 6.6.118 source tree.
+- The MuSilicium-Xuanyuan project provides a device-tree blob and related UEFI bring-up work: [Lasar105ch/MuSilicium-Xuanyuan](https://github.com/Lasar105ch/MuSilicium-Xuanyuan).
+- Xiaomi's published kernel and device-tree sources are being evaluated for device-specific support. Their Android vendor device-tree data still needs to be adapted and validated for this boot path.
 
-No phone partition has been flashed, erased, or otherwise written. The first Linux test will use a temporary boot command; no persistent installation is planned without a separate explicit decision.
+Generated kernel images, local Android diagnostics, and platform-tools are intentionally excluded from this repository. Build outputs are not release artifacts.
 
-This workspace contains local build outputs and Android-derived diagnostic files. Review the files and licensing before publishing source; do not publish captured phone partition images, private credentials, or generated binaries by default.
+## Roadmap
+
+1. Build and assess the Xiaomi device kernel and device-tree sources.
+2. Create a minimal postmarketOS initramfs and package a temporary boot image.
+3. Validate the image on the PC, then attempt a temporary boot on the device.
+4. Document confirmed hardware support and remaining limitations as bring-up progresses.
+
+## Testing policy
+
+Initial device tests are intended to use `fastboot boot`, which loads an image for a temporary boot. This project does not currently provide instructions or scripts to flash or erase device partitions. Do not treat any kernel image or package in this repository as ready for installation.
+
+## Contributing
+
+Testing notes, device-tree analysis, kernel build fixes, and postmarketOS packaging improvements are welcome. Please include the device model and software versions used, exact commands, and complete relevant logs when reporting results. Clearly distinguish confirmed behavior from hypotheses; a successful build alone does not demonstrate a successful device boot.
